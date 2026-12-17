@@ -1,0 +1,220 @@
+/* Gaya halaman Dashboard: 4 kotak statistik warna-warni, tabel karyawan
+   terbaru, dan panel ringkasan status dengan progress bar. */
+.dashboard__boxes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Kotak statistik di bagian atas (warna diatur lewat modifier --info/--success/dll). */
+.small-box {
+  position: relative;
+  min-height: 112px;
+  padding: 20px;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #fff;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 14px 28px -18px rgba(15, 23, 42, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.small-box:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.08),
+    0 20px 32px -18px rgba(15, 23, 42, 0.5);
+}
+
+.small-box__body {
+  position: relative;
+  z-index: 1;
+}
+
+.small-box__value {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: inherit;
+}
+
+.small-box__label {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.94;
+}
+
+.small-box__icon {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.2;
+}
+
+.small-box__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.small-box--info {
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+}
+
+.small-box--success {
+  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+}
+
+.small-box--danger {
+  background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+}
+
+.small-box--warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #fff;
+}
+
+/* Area bawah: kiri tabel karyawan terbaru, kanan panel ringkasan. */
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.dashboard__table-body {
+  padding: 0;
+}
+
+.dashboard__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.dashboard__table thead th {
+  padding: 11px 18px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #64748b;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard__table tbody td {
+  padding: 12px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+}
+
+.dashboard__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard__table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.dashboard__mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #475569;
+}
+
+.dashboard__empty {
+  padding: 28px 18px;
+  text-align: center;
+  color: #64748b;
+}
+
+.dashboard__ringkasan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dashboard__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.dashboard__row strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Progress bar horizontal untuk persentase aktif / admin. */
+.dashboard__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.dashboard__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+  transition: width 0.4s ease;
+}
+
+.dashboard__bar--admin span {
+  background: linear-gradient(90deg, #fbbf24 0%, #d97706 100%);
+}
+
+.dashboard__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: #b91c1c;
+}
+
+.dashboard__error button {
+  padding: 7px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard__error button:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+
+@media (max-width: 991px) {
+  .dashboard__boxes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard__boxes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

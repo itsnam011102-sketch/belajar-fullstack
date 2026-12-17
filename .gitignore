@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Local PostgreSQL portable (binary, data, log)
+.pg/
+
+# Binary & log files
+*.exe
+*.log
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.local
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

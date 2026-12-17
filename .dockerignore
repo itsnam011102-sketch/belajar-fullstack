@@ -1,0 +1,6 @@
+.pg
+frontend/node_modules
+frontend/dist
+backend/latihango.exe
+*.xlsx
+*.png

@@ -1,0 +1,393 @@
+/* Gaya halaman Data Karyawan: toolbar cari/filter, tabel user, badge,
+   tombol (btn), dan modal edit user. */
+.users-page {
+  text-align: left;
+}
+
+.users-page__card-header {
+  justify-content: space-between;
+}
+
+.users-page__count {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748b;
+  background: #eef2ff;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.users-page__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Baris toolbar berisi input cari, pilihan role, pilihan status, tombol reset. */
+.users-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+}
+
+.users-page__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.users-page__field--grow {
+  flex: 1 1 260px;
+}
+
+.users-page__field input,
+.users-page__field select {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #0f172a;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.users-page__field input:focus-visible,
+.users-page__field select:focus-visible {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+}
+
+.users-page__hint {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.users-page__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13.5px;
+}
+
+/* Pembungkus tabel: bisa di-scroll, header tabel tetap menempel di atas. */
+.users-page__table-wrap {
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.users-page__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.users-page__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #64748b;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.users-page__table tbody td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+}
+
+.users-page__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.users-page__table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.users-page__mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #475569;
+}
+
+.users-page__empty {
+  padding: 34px 16px;
+  text-align: center;
+  color: #64748b;
+}
+
+.users-page__col-aksi {
+  width: 150px;
+}
+
+.users-page__actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* ---------- Badge (label kecil berwarna: role & status) ---------- */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.badge--admin {
+  color: #6d28d9;
+  background: #ede9fe;
+}
+
+.badge--user {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.badge--aktif {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.badge--nonaktif {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+/* ---------- Tombol (btn): variasi ghost, primary, edit, danger ---------- */
+.btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn--sm {
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+.btn--ghost {
+  border-color: #cbd5e1;
+  color: #475569;
+  background: #fff;
+}
+
+.btn--ghost:hover {
+  background: #f1f5f9;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  box-shadow: 0 8px 16px -10px rgba(37, 99, 235, 0.8);
+}
+
+.btn--primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn--edit {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.btn--edit:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.btn--danger {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- Modal edit: lapisan gelap + kotak form di tengah layar ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.5);
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.modal__header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.modal__close {
+  border: none;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+}
+
+.modal__close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.modal__body {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+}
+
+.modal__body label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.modal__body input[type="text"],
+.modal__body input:not([type]),
+.modal__body select {
+  font: inherit;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #0f172a;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.modal__body input:focus-visible,
+.modal__body select:focus-visible {
+  outline: none;
+  border-color: #3b82f6;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+}
+
+.modal__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  font-weight: 500;
+}
+
+.modal__checkbox input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+}
+
+.modal__error {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+@media (max-width: 640px) {
+  .users-page__table thead th,
+  .users-page__table tbody td {
+    padding: 8px 10px;
+  }
+
+  .users-page__col-aksi {
+    width: auto;
+  }
+}
